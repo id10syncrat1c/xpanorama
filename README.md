@@ -45,40 +45,37 @@ Camera features and available lenses vary by device. Android manufacturers can r
 
 ## Download
 
-Download the latest APK from the repository's [Releases](https://github.com/id10syncrat1c/xpanorama/releases) page. Each release contains a debug APK built from `Xpan-Mode.zip`.
+Download the latest APK from the repository's [Releases](https://github.com/id10syncrat1c/xpanorama/releases) page. Each release contains a debug APK built directly from the source in the repository.
 
 To create a release, push a version tag beginning with `v` (for example, `v1.0.0`). GitHub Actions builds the APK and attaches it to the release. You can also download APK build artifacts from the repository's **Actions** tab:
 
 1. Open [Actions](https://github.com/id10syncrat1c/xpanorama/actions).
-2. Select a successful **Build APK from zip** workflow run.
-3. Download the `Xpan-Mode-debug-apk` artifact.
+2. Select a successful **Build Android APK** workflow run.
+3. Download the `xpanorama-debug-apk` artifact.
 4. Extract the artifact and install the APK on your Android device.
 
 The workflow produces a debug APK. It is not a Play Store release and may require allowing installation from your chosen file manager or browser.
 
 ## Build from source
 
-The source project is currently stored in the repository as `Xpan-Mode.zip`.
+The Android project is stored directly in the repository root.
 
 ### Build with GitHub Actions
 
-The **Build APK from zip** workflow runs when `Xpan-Mode.zip` changes, when a `v*` version tag is pushed, or when started manually:
+The **Build Android APK** workflow runs on pushes to `main`, pull requests targeting `main`, pushes of `v*` version tags, or when started manually:
 
 1. Open the repository's [Actions](https://github.com/id10syncrat1c/xpanorama/actions) tab.
-2. Select **Build APK from zip**.
+2. Select **Build Android APK**.
 3. Choose **Run workflow**.
-4. Wait for the build to finish, then download the `Xpan-Mode-debug-apk` artifact.
+4. Wait for the build to finish, then download the `xpanorama-debug-apk` artifact.
 
-The workflow uses JDK 17 and Gradle 8.7.
-
-When manually running the workflow, the `extract_to_repo` option can also unpack the source project into the repository. It leaves the `.github` directory untouched.
+The workflow uses JDK 17, Android SDK 34, and Gradle 8.7.
 
 ### Build locally with Android Studio
 
-1. Extract `Xpan-Mode.zip`.
-2. Open the extracted `Xpan-Mode` project directory in Android Studio.
-3. Allow Gradle to sync and install any required Android SDK components.
-4. Build or run the `app` configuration.
+1. Open the repository root in Android Studio.
+2. Allow Gradle to sync and install any required Android SDK components.
+3. Build or run the `app` configuration.
 
 The project uses Kotlin, Android Gradle Plugin 8.5.2, Gradle 8.7, and Java 17.
 
